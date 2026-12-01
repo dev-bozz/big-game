@@ -9,9 +9,10 @@ interface GameState {
  start:()=>void;tick:()=>void;select:(id:string)=>void;answer:()=>void;nextQuestion:()=>void;setVolume:(volume:number)=>void;
  use:(life:Lifeline)=>boolean;hide:(ids:string[])=>void;walk:()=>void;toggleSound:()=>void;reset:()=>void;
 }
-const loadBest=()=>typeof localStorage==='undefined'?0:Number(localStorage.getItem('millionaire-best')||0);
+const storage=()=>typeof localStorage==='undefined'?null:localStorage;
+const loadBest=()=>Number(storage()?.getItem('millionaire-best')||0);
 const questionTime=(index:number)=>index<5?60:index<10?45:30;
-const saveBest=(best:number)=>{if(typeof localStorage!=='undefined')localStorage.setItem('millionaire-best',String(best));};
+const saveBest=(best:number)=>{storage()?.setItem('millionaire-best',String(best));};
 
 export const useGame=create<GameState>((set,get)=>{
  const finish=(reason:EndReason,result:number,extra:Partial<GameState>={})=>{
@@ -32,16 +33,16 @@ export const useGame=create<GameState>((set,get)=>{
  };
  return {
   status:'start',questions:[],index:0,selected:null,hidden:[],used:{fifty:false,phone:false,audience:false},
-  secured:0,result:0,reason:null,best:loadBest(),sound:localStorage.getItem('millionaire-sound')!=='off',volume:typeof localStorage==='undefined'?70:Number(localStorage.getItem('millionaire-volume')??70),timeLeft:questionTime(0),
+  secured:0,result:0,reason:null,best:loadBest(),sound:storage()?.getItem('millionaire-sound')!=='off',volume:Number(storage()?.getItem('millionaire-volume')??70),timeLeft:questionTime(0),
   start:()=>set({status:'playing',questions:pickGameQuestions(),index:0,selected:null,hidden:[],used:{fifty:false,phone:false,audience:false},secured:0,result:0,reason:null,timeLeft:questionTime(0)}),
   tick:()=>{const s=get();if(s.status!=='playing')return;if(s.timeLeft>1){set({timeLeft:s.timeLeft-1});return;}finish('timeout',lossPrize(s.index),{timeLeft:0});},
   select:id=>{const s=get();if(s.status==='playing'&&!s.hidden.includes(id))set({selected:id});},
   answer,nextQuestion,
   use:life=>{const s=get();if(s.status!=='playing'||s.used[life])return false;set({used:{...s.used,[life]:true}});return true;},
-  hide:ids=>set({hidden:ids}),
+  hide:ids=>set(s=>({hidden:ids,selected:s.selected&&ids.includes(s.selected)?null:s.selected})),
   walk:()=>{const s=get();if(s.status==='playing')finish('walkaway',walkawayPrize(s.index));},
-  setVolume:volume=>{const value=Math.max(0,Math.min(100,Math.round(volume)));localStorage.setItem('millionaire-volume',String(value));set({volume:value});},
-  toggleSound:()=>{const sound=!get().sound;localStorage.setItem('millionaire-sound',sound?'on':'off');set({sound});},
+  setVolume:volume=>{const value=Math.max(0,Math.min(100,Math.round(volume)));storage()?.setItem('millionaire-volume',String(value));set({volume:value});},
+  toggleSound:()=>{const sound=!get().sound;storage()?.setItem('millionaire-sound',sound?'on':'off');set({sound});},
   reset:()=>set({status:'start',questions:[],index:0,selected:null,hidden:[],used:{fifty:false,phone:false,audience:false},secured:0,result:0,reason:null,timeLeft:questionTime(0)})
  };
 });

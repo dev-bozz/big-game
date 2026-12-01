@@ -162,3 +162,53 @@ html,body,#root{width:100%;height:100%;overflow:hidden}
 .firework:nth-child(2) i{animation-delay:.28s}.firework:nth-child(3) i{animation-delay:.54s}.firework:nth-child(4) i{animation-delay:.78s}
 .bottom-note{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;justify-content:initial}.footer-title{justify-self:start}.footer-stars{display:flex;align-items:center;justify-self:center;gap:6px}.footer-year{justify-self:end;white-space:nowrap}
 @media(max-width:720px){.footer-title{font-size:0}.footer-title:after{content:'СОЦИОЛОГИЯ';font-size:6px;letter-spacing:.06em}}
+
+/* Studio depth and clear answer states. */
+.stage{background:radial-gradient(ellipse at 50% 12%,#342861 0%,#151b45 34%,#080d27 72%,#050817 100%)}
+.stage:after{content:'';position:absolute;inset:76px 0 0;z-index:-1;pointer-events:none;background:radial-gradient(ellipse at 50% 100%,#7d63b217,transparent 58%),repeating-radial-gradient(ellipse at 50% 110%,transparent 0 70px,#c7aff709 72px 74px,transparent 76px 140px);mask-image:linear-gradient(transparent,#000 45%)}
+.question-card{border-color:#c3a86f75;box-shadow:0 20px 70px #0005,0 0 34px #9971d319,inset 0 1px #ffffff18}
+.answer{min-height:70px;border-color:#a99ac950;box-shadow:inset 0 1px #ffffff0a}
+.answer-letter{width:26px;height:26px;min-width:26px;display:grid;place-items:center;border:1px solid #d6bd735e;border-radius:50%;background:#dfbf6814}
+.answer.selected{border-color:#f5d276;box-shadow:0 0 0 1px #f5d27633,0 0 24px #e7c76f25}
+.answer.correct{border-color:#61e5a5}.answer.wrong{border-color:#ff8795}
+.ladder-row.current{font-weight:700}.ladder-row.milestone:not(.current){box-shadow:inset 2px 0 #d9bd704d}
+.poll-results{display:grid;gap:12px;margin:20px auto}.poll-result{display:grid;grid-template-columns:18px 1fr 38px;align-items:center;gap:10px;font-size:12px;color:#e4d7aa;text-align:left}.poll-result .poll-track{height:12px;border-radius:8px;background:#ffffff13;overflow:hidden}.poll-result .poll-track i{height:100%;display:block;border-radius:8px;background:linear-gradient(90deg,#8e79d3,#ead183);transition:width .5s}.poll-result b{text-align:right;font-variant-numeric:tabular-nums}.stage-placeholder small{color:#a7a4be}.stage-placeholder b{color:#f2d892}
+@media(max-width:720px){.answer{min-height:58px}.stage:after{inset:62px 0 0}}
+
+/* Classic quiz lozenges: pointed ends and a thin illuminated outline. */
+.answer{--answer-edge:#877ba9;--answer-fill:#1c1c47;--answer-glow:transparent;isolation:isolate;border:0;border-radius:0;background:transparent!important;box-shadow:none!important;padding-inline:30px;clip-path:polygon(0 50%,22px 0,calc(100% - 22px) 0,100% 50%,calc(100% - 22px) 100%,22px 100%)}
+.answer:before,.answer:after{content:'';position:absolute;inset:0;z-index:-2;pointer-events:none;clip-path:polygon(0 50%,22px 0,calc(100% - 22px) 0,100% 50%,calc(100% - 22px) 100%,22px 100%)}
+.answer:before{background:var(--answer-edge)}
+.answer:after{inset:2px;z-index:-1;background:linear-gradient(110deg,var(--answer-fill),#121634);clip-path:polygon(0 50%,20px 0,calc(100% - 20px) 0,100% 50%,calc(100% - 20px) 100%,20px 100%)}
+.answer:hover:not(:disabled){--answer-edge:#e4cb83;--answer-fill:#35305e}
+.answer.selected{--answer-edge:#ffe29a;--answer-fill:#5d472f}
+.answer.correct{--answer-edge:#74e9b0;--answer-fill:#175c4b}
+.answer.wrong{--answer-edge:#ff899b;--answer-fill:#733448}
+.answer-letter{border:0;background:none;color:#f5d686;font-size:13px}
+@media(max-width:720px){.answer{padding-inline:25px;clip-path:polygon(0 50%,17px 0,calc(100% - 17px) 0,100% 50%,calc(100% - 17px) 100%,17px 100%)}.answer:before{clip-path:inherit}.answer:after{clip-path:polygon(0 50%,15px 0,calc(100% - 15px) 0,100% 50%,calc(100% - 15px) 100%,15px 100%)}}
+
+/* A local image of the Millionaire studio sits behind a dark reading layer. */
+.stage{background-image:linear-gradient(180deg,#07091ac9 0%,#080b20ba 43%,#06091ae0 100%),url('/assets/millionaire-studio-bg.jpg');background-color:#080d27;background-position:center,center;background-size:cover;background-repeat:no-repeat;background-attachment:fixed}
+.stage:after{opacity:.35}
+@media(max-width:720px){.stage{background-position:center,48% center;background-attachment:scroll}}
+
+/* Larger presentation scale for a classroom screen. */
+.topbar{height:88px}
+.millionaire-logo-header{width:52px;height:52px}
+.brand-copy b{font-size:13px}.brand-copy small{font-size:10px}
+.best-label{font-size:13px;padding:11px 17px}
+.game-layout{max-width:1450px;grid-template-columns:minmax(0,1fr) 292px;gap:34px;margin-top:22px;align-items:center}
+.game-main{max-width:980px}
+.game-toolbar{margin-bottom:28px}
+.question-count{font-size:13px}.question-count b{font-size:19px}
+.answer-timer{min-width:76px;height:44px;font-size:18px}
+.life-button{min-width:104px;height:58px}.life-button svg{width:21px;height:21px}.life-button small{font-size:11px}
+.question-meta{font-size:11px;margin-bottom:15px}.question-meta span{font-size:14px}
+.question-card{min-height:180px;padding:28px 44px}.question-card h2{font-size:clamp(22px,2.4vw,31px);line-height:1.35}.q-ornament{font-size:10px}
+.answers{gap:15px;margin-top:25px}.answer{min-height:82px;padding-inline:34px;font-size:16px;line-height:1.3}.answer-letter{font-size:16px;min-width:29px;width:29px}
+.game-footer{margin-top:24px}.walk-button,.confirm-button{height:52px;font-size:13px}.confirm-button{min-width:174px}.answer-feedback{font-size:12px}.answer-feedback b{font-size:14px}
+.ladder{padding:20px 17px}.ladder-heading{font-size:10px}.ladder-row{height:33px;font-size:12px}.ladder-num{font-size:10px;width:21px}.ladder-secured span{font-size:10px}.ladder-secured b{font-size:13px}
+.welcome h1{font-size:clamp(48px,6vw,76px)}.welcome .show-title{font-size:clamp(24px,4.6vw,64px)!important}.subtitle{font-size:18px}.primary-button{height:58px;font-size:15px}.rules>span{font-size:13px}.result-screen h1{font-size:clamp(40px,5vw,64px)}
+@media(max-width:1100px){.game-layout{grid-template-columns:minmax(0,1fr) 245px;gap:22px}.ladder-row{height:29px}.question-card{min-height:155px}.answer{min-height:69px;font-size:14px}.life-button{min-width:85px;height:50px}.life-button small{font-size:10px}}
+@media(max-width:720px){.topbar{height:68px}.millionaire-logo-header{width:36px;height:36px}.brand-copy b{font-size:9px}.brand-copy small{font-size:7px}.best-label{font-size:10px;padding:7px 9px}.game-layout{display:block;margin-top:22px}.game-toolbar{margin-bottom:23px}.question-count{font-size:10px}.question-count b{font-size:15px}.answer-timer{min-width:54px;height:35px;font-size:14px}.life-button{min-width:42px;width:42px;height:42px}.life-button svg{width:18px;height:18px}.question-meta{font-size:9px}.question-meta span{font-size:12px}.question-card{min-height:155px;padding:22px}.question-card h2{font-size:clamp(19px,5vw,24px)}.answers{gap:10px;margin-top:18px}.answer{min-height:64px;padding-inline:27px;font-size:14px}.answer-letter{font-size:14px;min-width:24px;width:24px}.game-footer{margin-top:18px}.walk-button,.confirm-button{height:46px;font-size:11px}.confirm-button{min-width:130px}.ladder-row{height:32px}.welcome .show-title{font-size:clamp(16px,4.8vw,30px)!important}.subtitle{font-size:14px}.rules>span{font-size:11px}}
+@media(max-height:700px) and (min-width:721px){.topbar{height:64px}.game-layout{margin-top:8px;min-height:auto}.game-toolbar{margin-bottom:10px}.question-card{min-height:125px}.answer{min-height:58px}.answers{margin-top:14px}.ladder-row{height:25px}.game-footer{margin-top:13px}}

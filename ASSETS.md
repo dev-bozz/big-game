@@ -1,5 +1,20 @@
-# Assets and licenses
+# Ассеты проекта
 
-This project does not redistribute third-party show artwork, logos, music, or screenshots. The studio environment, emblem, spotlight beams, decorative borders, prize ladder, and modal art are drawn with local CSS and inline React markup. They are original interface elements and do not depend on a network connection.
+Игра рассчитана на запуск без интернета. Все используемые файлы лежат в `public/`; фон студии, рамки, лестница, свечение и анимации создаются CSS и React. Иконки подсказок поставляет установленный пакет `lucide-react`. Шрифт системный, поэтому его скачивание и сетевой запрос не нужны.
 
-Audio cues are synthesized in-browser with the Web Audio API (`src/utils/audio.ts`); no third-party sound files are used. The app uses the system font stack and includes no downloaded fonts or image/audio files. This avoids unknown licensing and external runtime asset requests. No external assets could be verified or downloaded in this environment.
+| Файл | Использование | Когда загружается | Происхождение |
+| --- | --- | --- | --- |
+| `public/assets/logo_millioner.png` | Шапка и стартовый экран | При открытии игры | Происхождение и права не указаны |
+| `public/assets/millionaire-studio-bg.jpg` | Фон всех экранов | При открытии игры | [Скриншот игры 2020 года в LaunchBox](https://gamesdb.launchbox-app.com/games/images/157914-who-wants-to-be-a-millionaire-2020); условия повторного использования не указаны |
+| `public/assets/secret.jpg` | Секретное окно | При открытии окна браузером | Происхождение и права не указаны; уточнить перед распространением |
+| `public/sounds/millionaire-correct.mp3` | Правильный ответ | При первом воспроизведении | Bruni AFX, CC BY-SA; подробности в `public/sounds/ATTRIBUTION.txt` |
+| `public/sounds/millionaire-incorrect.mp3` | Ошибка | При первом воспроизведении | Bruni AFX, CC BY-SA; подробности в `public/sounds/ATTRIBUTION.txt` |
+| `public/sounds/timer-tick.wav` | Ход таймера | При первом воспроизведении | Mildly Useless, CC0; подробности в `public/sounds/ATTRIBUTION.txt` |
+
+Короткие сигналы выбора, начала и победы синтезируются через Web Audio API. Дополнительные скачивания для текущей версии не требуются.
+
+## План новых ассетов
+
+1. При желании добавить отдельную фоновую дорожку ожидания в OGG и MP3 с разрешением на распространение. Хранить локально, загружать после включения звука. Сейчас CSS и синтезированные сигналы позволяют играть без неё.
+2. Если понадобится более детальная студия, подготовить оригинальный фон WebP для широкого экрана и облегчённую мобильную версию. Загружать после старта игры; CSS остаётся запасным фоном.
+3. Для каждого нового файла записать автора, источник, лицензию и изменения в этом документе. При замене звуков сохранить атрибуцию в переносимой сборке.
