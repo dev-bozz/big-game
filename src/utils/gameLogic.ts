@@ -2,7 +2,8 @@ import type {Question} from '../types/game';
 import {QUESTIONS} from '../data/questions';
 export const isCorrectAnswer=(q:Question,answerId:string)=>q.correctId===answerId;
 export function pickGameQuestions(random=Math.random):Question[]{
- const selected=['easy','medium','hard'].flatMap(d=>{const pool=QUESTIONS.filter(q=>q.difficulty===d);const copy=[...pool];for(let i=copy.length-1;i>0;i--){const j=Math.floor(random()*(i+1));[copy[i],copy[j]]=[copy[j],copy[i]];}return copy.slice(0,5);});
+ const shuffle=<T>(items:T[])=>{const copy=[...items];for(let i=copy.length-1;i>0;i--){const j=Math.floor(random()*(i+1));[copy[i],copy[j]]=[copy[j],copy[i]];}return copy;};
+ const selected=['easy','medium','hard'].flatMap(d=>{const pool=QUESTIONS.filter(q=>q.difficulty===d);return shuffle(pool).slice(0,5);});
  return selected.map(q=>{const answers=[...q.answers];for(let i=answers.length-1;i>0;i--){const j=Math.floor(random()*(i+1));[answers[i],answers[j]]=[answers[j],answers[i]];}return {...q,answers:answers.map((a,i)=>({...a,id:['A','B','C','D'][i]})),correctId:['A','B','C','D'][answers.findIndex(a=>a.id===q.correctId)]};});
 }
 export function fiftyOptions(q:Question,random=Math.random):string[]{const wrong=q.answers.filter(a=>a.id!==q.correctId);const keep=wrong[Math.floor(random()*wrong.length)]!;return [q.correctId,keep.id];}

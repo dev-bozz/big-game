@@ -11,3 +11,7 @@ Attribution requested by the source:
 “Bruni AFX Base: Шоу и передачи” — Distributor: “Bruni AFX” (https://bruniafx.ru/), under the Creative Commons Attribution-ShareAlike license.
 
 Timer tick: “Clock Tick” by Mildly Useless, dedicated to the public domain under CC0 1.0 — https://mildlyuseless.com/res/foley-clock-tick. The 140 ms one-shot is played once per second by the game timer.
+
+Answer suspense: “Suspense” by wipics, dedicated to the public domain under CC0 — https://opengameart.org/content/suspense-0. The game uses a 4.2-second excerpt with fade-in and fade-out, converted from OGG to MP3.
+
+Menu, question, win, and korn tracks were supplied by the project owner. Source and license information was not provided.
